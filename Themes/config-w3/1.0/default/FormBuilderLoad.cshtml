@@ -1,0 +1,9 @@
+﻿@inherits RocketForms.Components.RocketFormsTokens<Simplisity.SimplisityRazor>
+@using Simplisity;
+@AssigDataModel(Model)
+<span id="loadformbuilder" class="w3-hide" s-cmd="rocketforms_builder" s-fields='{"systemkey":"rocketforms","moduleref":"@moduleData.ModuleRef","moduleid":"@moduleData.ModuleId","tabid":"@moduleData.TabId"}'></span>
+<script>
+    $(document).ready(function () {
+        simplisity_callserver($('#loadformbuilder'), '/Desktopmodules/dnnrocket/api/rocket/action', '', false);
+    });
+</script>

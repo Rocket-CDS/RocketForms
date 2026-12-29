@@ -1,0 +1,57 @@
+﻿@inherits RocketForms.Components.RocketFormsTokens<Simplisity.SimplisityRazor>
+@using RocketForms.Components;
+@using Simplisity;
+@using System;
+@using System.Linq;
+@{
+    var module = (ModuleFormsLimpet)Model.GetDataObject("modulesettings");
+    var fields = FormField.GetFields(module);
+}
+<style>
+    @@media (max-width: 600px) { .rocketforms-fields .rocketforms-field { width: 100% !important; } }
+</style>
+<div class="w3-row rocketforms-fields">
+@foreach (var field in fields)
+{
+    var id = "rf" + module.ModuleId + "_" + field.Key;
+    var xpath = "genxml/" + (field.ControlType == "checkbox" ? "checkbox/" : field.ControlType == "dropdown" || field.ControlType == "radiobutton" ? "select/" : "textbox/") + field.Key;
+    var width = Math.Max(1, Math.Min(12, field.Width));
+    var percent = (width * 100.0 / 12).ToString("0.####", System.Globalization.CultureInfo.InvariantCulture);
+    <div class="w3-col w3-padding-small rocketforms-field" style="width:@(percent)%">
+        @if (field.ControlType == "checkbox")
+        {
+            <input id="@id" type="checkbox" class="w3-check" s-xpath="@xpath" /> <label for="@id">@field.Name</label>
+        }
+        else if (field.ControlType == "radiobutton")
+        {
+            <fieldset><legend>@field.Name</legend>
+                @{ var choiceIndex = 0; }
+                @foreach (var choice in field.Choices)
+                {
+                    var choiceId = id + "_" + choiceIndex++;
+                    <div><input id="@choiceId" name="@(id)radio" type="radio" class="w3-radio" s-xpath="@xpath" value="@choice" /> <label for="@choiceId">@choice</label></div>
+                }
+            </fieldset>
+        }
+        else
+        {
+            <label for="@id">@field.Name</label>
+            if (field.ControlType == "textarea")
+            {
+                <textarea id="@id" class="w3-input w3-border" s-xpath="@xpath"></textarea>
+            }
+            else if (field.ControlType == "dropdown")
+            {
+                <select id="@id" class="w3-select w3-border" s-xpath="@xpath">
+                    <option value=""></option>
+                    @foreach (var choice in field.Choices) { <option value="@choice">@choice</option> }
+                </select>
+            }
+            else if (field.ControlType == "textbox")
+            {
+                <input id="@id" type="text" class="w3-input w3-border" s-xpath="@xpath" />
+            }
+        }
+    </div>
+}
+</div>

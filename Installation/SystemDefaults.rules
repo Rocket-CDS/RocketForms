@@ -20,6 +20,14 @@
 		  <action>true</action>
 	  </command>
 	  <command>
+		  <cmd>rocketforms_builder</cmd>
+		  <action>true</action>
+	  </command>
+	  <command>
+		  <cmd>rocketforms_savebuilder</cmd>
+		  <action>true</action>
+	  </command>
+	  <command>
 		  <cmd>rocketforms_delete</cmd>
 		  <action>true</action>
 	  </command>

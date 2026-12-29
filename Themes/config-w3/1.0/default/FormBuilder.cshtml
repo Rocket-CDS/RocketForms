@@ -1,0 +1,109 @@
+﻿@inherits RocketForms.Components.RocketFormsTokens<Simplisity.SimplisityRazor>
+@using System;
+@using System.Linq;
+@using System.Collections.Generic;
+@using Simplisity;
+@using RocketForms.Components;
+@using DNNrocketAPI.Components;
+@AssigDataModel(Model)
+@{
+    var posted = (List<SimplisityInfo>)Model.GetDataObject("builderposted");
+    var fields = posted == null ? FormField.GetFields(moduleData) : posted.Select(x => new FormField(new SimplisityRecord(x))).ToList();
+    var index = 0;
+    var returnUrl = userParams.Get("viewurl");
+}
+<div class="w3-container w3-padding">
+    <div class="w3-bar w3-border-bottom w3-padding">
+        <a href="@returnUrl" class="w3-button w3-black">@ButtonText(ButtonTypes.back)</a>
+        <button type="button" class="w3-button w3-theme-action w3-right simplisity_click" s-cmd="rocketforms_savebuilder" s-list=".formbuilderfields" @SFields("systemkey", "rocketforms", "moduleid", moduleData.ModuleId.ToString(), "tabid", moduleData.TabId.ToString())>@ButtonText(ButtonTypes.save)</button>
+    </div>
+    <h2>@ResourceKey("RocketForms.formbuilder")</h2>
+    @if (Model.GetSetting("buildererror") != "")
+    {
+        <div class="w3-panel w3-pale-red" role="alert">@ResourceKey(Model.GetSetting("buildererror"))</div>
+    }
+    @if (Model.GetSetting("buildersaved") == "true")
+    {
+        <div class="w3-panel w3-pale-green" role="status">@ResourceKey("RocketForms.buildersaved")</div>
+    }
+    <p>@ResourceKey("RocketForms.builderhelp")</p>
+    <div id="formbuilderfields">
+        @foreach (var field in fields)
+        {
+            index++;
+            <div class="formbuilderfields w3-card w3-padding w3-margin-bottom">
+                <input type="hidden" id="builderkey@(index)" s-xpath="genxml/hidden/key" value="@field.Key" />
+                <label for="buildername@(index)">@ResourceKey("RocketForms.fieldlabel")</label>
+                <input type="text" class="w3-input w3-border" id="buildername@(index)" s-xpath="genxml/textbox/name" value="@field.Name" />
+                <label for="buildertype@(index)">@ResourceKey("RocketForms.fieldtype")</label>
+                <select class="w3-select w3-border" id="buildertype@(index)" s-xpath="genxml/select/controltype">
+                    @foreach (var type in new[] { "textbox", "textarea", "checkbox", "dropdown", "radiobutton" })
+                    {
+                        if (field.ControlType == type) { <option value="@type" selected>@ResourceKey("RocketForms.fieldtype_" + type)</option> }
+                        else { <option value="@type">@ResourceKey("RocketForms.fieldtype_" + type)</option> }
+                    }
+                </select>
+                <label for="builderwidth@(index)">@ResourceKey("RocketForms.fieldwidth")</label>
+                <select class="w3-select w3-border" id="builderwidth@(index)" s-xpath="genxml/select/width">
+                    @for (var width = 1; width <= 12; width++)
+                    {
+                        if (field.Width == width) { <option value="@width" selected>@width</option> }
+                        else { <option value="@width">@width</option> }
+                    }
+                </select>
+                <label for="builderoptions@(index)">@ResourceKey("RocketForms.fieldchoices")</label>
+                <textarea class="w3-input w3-border" id="builderoptions@(index)" s-xpath="genxml/textbox/options" rows="3">@field.Options</textarea>
+                <div class="w3-margin-top">
+                    <button type="button" class="w3-button w3-light-grey builder-up" aria-label="@ResourceKey("RocketForms.moveup")">&#8593;</button>
+                    <button type="button" class="w3-button w3-light-grey builder-down" aria-label="@ResourceKey("RocketForms.movedown")">&#8595;</button>
+                    <button type="button" class="w3-button w3-pale-red builder-remove">@ButtonText(ButtonTypes.remove)</button>
+                </div>
+            </div>
+        }
+    </div>
+    <button type="button" class="w3-button w3-theme" id="builder-add">@ButtonText(ButtonTypes.add)</button>
+</div>
+<script type="text/template" id="builder-new-row">
+    <div class="formbuilderfields w3-card w3-padding w3-margin-bottom">
+        <input type="hidden" id="builderkey__INDEX__" s-xpath="genxml/hidden/key" value="" />
+        <label for="buildername__INDEX__">@ResourceKey("RocketForms.fieldlabel")</label>
+        <input type="text" class="w3-input w3-border" id="buildername__INDEX__" s-xpath="genxml/textbox/name" />
+        <label for="buildertype__INDEX__">@ResourceKey("RocketForms.fieldtype")</label>
+        <select class="w3-select w3-border" id="buildertype__INDEX__" s-xpath="genxml/select/controltype">
+            <option value="textbox">@ResourceKey("RocketForms.fieldtype_textbox")</option>
+            <option value="textarea">@ResourceKey("RocketForms.fieldtype_textarea")</option>
+            <option value="checkbox">@ResourceKey("RocketForms.fieldtype_checkbox")</option>
+            <option value="dropdown">@ResourceKey("RocketForms.fieldtype_dropdown")</option>
+            <option value="radiobutton">@ResourceKey("RocketForms.fieldtype_radiobutton")</option>
+        </select>
+        <label for="builderwidth__INDEX__">@ResourceKey("RocketForms.fieldwidth")</label>
+        <select class="w3-select w3-border" id="builderwidth__INDEX__" s-xpath="genxml/select/width">
+            @for (var width = 1; width <= 12; width++)
+            {
+                if (width == 12) { <option value="@width" selected>@width</option> }
+                else { <option value="@width">@width</option> }
+            }
+        </select>
+        <label for="builderoptions__INDEX__">@ResourceKey("RocketForms.fieldchoices")</label>
+        <textarea class="w3-input w3-border" id="builderoptions__INDEX__" s-xpath="genxml/textbox/options" rows="3"></textarea>
+        <div class="w3-margin-top">
+            <button type="button" class="w3-button w3-light-grey builder-up" aria-label="@ResourceKey("RocketForms.moveup")">&#8593;</button>
+            <button type="button" class="w3-button w3-light-grey builder-down" aria-label="@ResourceKey("RocketForms.movedown")">&#8595;</button>
+            <button type="button" class="w3-button w3-pale-red builder-remove">@ButtonText(ButtonTypes.remove)</button>
+        </div>
+    </div>
+</script>
+<script>
+    $(document).ready(function () {
+        $(document).simplisityStartUp('/Desktopmodules/dnnrocket/api/rocket/action', { systemkey: 'rocketforms', debug: false });
+        var next = @index;
+        $('#builder-add').on('click', function () {
+            next++;
+            $('#formbuilderfields').append($('#builder-new-row').html().replace(/__INDEX__/g, next));
+        });
+        $('#formbuilderfields').on('click', '.builder-remove', function () { $(this).closest('.formbuilderfields').remove(); });
+        $('#formbuilderfields').on('click', '.builder-up', function () { var row = $(this).closest('.formbuilderfields'); row.prev('.formbuilderfields').before(row); });
+        $('#formbuilderfields').on('click', '.builder-down', function () { var row = $(this).closest('.formbuilderfields'); row.next('.formbuilderfields').after(row); });
+        $('.simplisity_loader').hide();
+    });
+</script>

@@ -90,6 +90,20 @@ namespace RocketForms.Components
             if (pr.StatusCode != "00") return new RawString("DelayFormButton Razor Token.  : " + pr.ErrorMsg);
             return new RawString(pr.RenderedText);
         }
+        /// <summary>Renders the module's optional bespoke form fields inside an existing form.</summary>
+        public IEncodedString RenderFormFields(SimplisityRazor sModel, string template = "FormFields.cshtml")
+        {
+            var module = (ModuleFormsLimpet)sModel.GetDataObject("modulesettings");
+            if (FormField.GetFields(module).Count == 0) return new RawString("");
+            var theme = (AppThemeLimpet)sModel.GetDataObject("apptheme");
+            var systemTheme = (AppThemeSystemLimpet)sModel.GetDataObject("appthemesystem");
+            var razorTemplate = theme == null ? "" : theme.GetTemplate(template, sModel.SessionParamsData.ModuleRef);
+            if (razorTemplate == "") razorTemplate = systemTheme.GetTemplate(template, sModel.SessionParamsData.ModuleRef);
+            var result = RenderRazorUtils.RazorProcessData(razorTemplate, null, sModel.DataObjects, sModel.Settings, sModel.SessionParamsData, true);
+            if (result.StatusCode != "00") return new RawString("RenderFormFields Razor Token: " + result.ErrorMsg);
+            return new RawString(result.RenderedText);
+        }
+
         /// <summary>
         /// Gets a localized resource string. It searches through a list of resource paths and file keys (including 'RocketForms' and theme-specific resx files) to find the requested key.
         /// </summary>

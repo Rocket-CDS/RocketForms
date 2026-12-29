@@ -1,9 +1,10 @@
-@inherits RocketForms.Components.RocketFormsTokens<Simplisity.SimplisityRazor>
+﻿@inherits RocketForms.Components.RocketFormsTokens<Simplisity.SimplisityRazor>
 @using DNNrocketAPI.Components;
 @using Simplisity;
 @using RazorEngine.Text;
 @using Rocket.AppThemes.Components;
 @using RocketPortal.Components;
+@using RocketForms.Components;
 @using System.Xml;
 @AssigDataModel(Model)
 <!--inject-->
@@ -48,10 +49,11 @@
                             {
                                 foreach (XmlNode data in datalist)
                                 {
-                                    if (!donotshow.Contains(data.Name))
+                                    if (!donotshow.Contains(data.Name) && !FormField.IsLabelSnapshot(f, data.Name))
                                     {
+                                        var fieldLabel = FormField.IsFieldKey(data.Name) ? f.GetXmlProperty("genxml/" + FormField.LabelPrefix + data.Name) : "";
                                         <div>
-                                            <b>@HtmlOf(ResourceKey(appTheme, data.Name))</b> : @HtmlOf(data.InnerText)<br />
+                                            <b>@HtmlOf(fieldLabel == "" ? ResourceKey(appTheme, data.Name) : fieldLabel)</b> : @HtmlOf(data.InnerText)<br />
                                         </div>
                                     }
                                 }

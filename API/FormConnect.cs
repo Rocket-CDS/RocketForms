@@ -120,6 +120,12 @@ namespace RocketForms.API
 
             dRec.RemoveXmlNode("genxml/hidden");
             var dList = dRec.ToDictionary();
+            var builderFields = FormField.GetFields(_dataObject.ModuleSettings).Where(field => dList.ContainsKey(field.Key)).ToList();
+            if (builderFields.Count > 0)
+            {
+                foreach (var labelKey in dList.Keys.Where(FormField.IsLabelSnapshot).ToList()) dList.Remove(labelKey);
+                foreach (var field in builderFields) dList.Add(FormField.LabelPrefix + field.Key, field.Name);
+            }
             // get checkboxlist data
             var nodList = dRec.XMLDoc.SelectNodes("genxml/*/*/chk");
             if (nodList != null)

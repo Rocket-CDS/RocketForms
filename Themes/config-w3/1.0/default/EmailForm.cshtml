@@ -1,4 +1,4 @@
-@inherits RocketForms.Components.RocketFormsTokens<Simplisity.SimplisityRazor>
+﻿@inherits RocketForms.Components.RocketFormsTokens<Simplisity.SimplisityRazor>
 @using DNNrocketAPI;
 @using Simplisity;
 @using RocketForms.Components;
@@ -42,17 +42,19 @@ h2 {
     {
         foreach (XmlNode data in datalist)
         {
-            if (!donotshow.Contains(data.Name))
+            if (!donotshow.Contains(data.Name) && !FormField.IsLabelSnapshot(sRec, data.Name))
             {
+                var fieldLabel = FormField.IsFieldKey(data.Name) ? sRec.GetXmlProperty("genxml/" + FormField.LabelPrefix + data.Name) : "";
+                if (fieldLabel == "") { fieldLabel = ResourceKey(appTheme, data.Name, emaillanguage); }
                 DateTime dateValue;
                 if (data.Name.ToLower().Contains("date") && DateTime.TryParse(data.InnerText, out dateValue))
                 {
                     string formattedDate = dateValue.ToString("D", new CultureInfo(emaillanguage));
-                    <strong>@HtmlOf(ResourceKey(appTheme, data.Name, emaillanguage)) : </strong>@(formattedDate)<br />
+                    <strong>@HtmlOf(fieldLabel) : </strong>@(formattedDate)<br />
                 }
                 else
                 {
-                    <strong>@HtmlOf(ResourceKey(appTheme, data.Name, emaillanguage)) : </strong>@HtmlOf(data.InnerText)<br />
+                    <strong>@HtmlOf(fieldLabel) : </strong>@HtmlOf(data.InnerText)<br />
                 }
             }
         }

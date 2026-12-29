@@ -39,6 +39,12 @@ namespace RocketForms.API
                 case "rocketforms_edit":
                     strOut = ListForm();
                     break;
+                case "rocketforms_builder":
+                    strOut = DisplayBuilder();
+                    break;
+                case "rocketforms_savebuilder":
+                    strOut = SaveBuilder();
+                    break;
                 case "rocketforms_delete":
                     strOut = DeleteForm();
                     break;
