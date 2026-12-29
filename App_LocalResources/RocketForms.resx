@@ -195,23 +195,61 @@
   <data name="emaillanguage.Text" xml:space="preserve">
     <value>Email Language</value>
   </data>
-  <data name="formbuilder.Text" xml:space="preserve"><value>Form Builder</value></data>
-  <data name="buildersaved.Text" xml:space="preserve"><value>Form fields saved.</value></data>
-  <data name="builderhelp.Text" xml:space="preserve"><value>Add fields and arrange them in display order. Choices are entered one per line.</value></data>
-  <data name="fieldlabel.Text" xml:space="preserve"><value>Label</value></data>
-  <data name="fieldtype.Text" xml:space="preserve"><value>Control type</value></data>
-  <data name="fieldwidth.Text" xml:space="preserve"><value>Column width (out of 12)</value></data>
-  <data name="fieldchoices.Text" xml:space="preserve"><value>Choices (one per line, for dropdowns and radio buttons)</value></data>
-  <data name="fieldtype_textbox.Text" xml:space="preserve"><value>Text box</value></data>
-  <data name="fieldtype_textarea.Text" xml:space="preserve"><value>Text area</value></data>
-  <data name="fieldtype_checkbox.Text" xml:space="preserve"><value>Checkbox</value></data>
-  <data name="fieldtype_dropdown.Text" xml:space="preserve"><value>Dropdown</value></data>
-  <data name="fieldtype_radiobutton.Text" xml:space="preserve"><value>Radio buttons</value></data>
-  <data name="moveup.Text" xml:space="preserve"><value>Move up</value></data>
-  <data name="movedown.Text" xml:space="preserve"><value>Move down</value></data>
-  <data name="builderinvalidkey.Text" xml:space="preserve"><value>Invalid field key.</value></data>
-  <data name="builderduplicatekey.Text" xml:space="preserve"><value>Duplicate field key.</value></data>
-  <data name="builderinvalidlabel.Text" xml:space="preserve"><value>Each field must have a label of at most 200 characters.</value></data>
-  <data name="builderinvalidtype.Text" xml:space="preserve"><value>Invalid field type or column width.</value></data>
-  <data name="buildernochoices.Text" xml:space="preserve"><value>Choice fields must have at least one choice.</value></data>
+  <data name="formbuilder.Text" xml:space="preserve">
+    <value>Form Builder</value>
+  </data>
+  <data name="buildersaved.Text" xml:space="preserve">
+    <value>Form fields saved.</value>
+  </data>
+  <data name="builderhelp.Text" xml:space="preserve">
+    <value>Add fields and arrange them in display order. Choices are entered one per line.</value>
+  </data>
+  <data name="fieldlabel.Text" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="fieldtype.Text" xml:space="preserve">
+    <value>Control type</value>
+  </data>
+  <data name="fieldwidth.Text" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="fieldchoices.Text" xml:space="preserve">
+    <value>Choices (one per line, for dropdowns and radio buttons)</value>
+  </data>
+  <data name="fieldtype_textbox.Text" xml:space="preserve">
+    <value>Text box</value>
+  </data>
+  <data name="fieldtype_textarea.Text" xml:space="preserve">
+    <value>Text area</value>
+  </data>
+  <data name="fieldtype_checkbox.Text" xml:space="preserve">
+    <value>Checkbox</value>
+  </data>
+  <data name="fieldtype_dropdown.Text" xml:space="preserve">
+    <value>Dropdown</value>
+  </data>
+  <data name="fieldtype_radiobutton.Text" xml:space="preserve">
+    <value>Radio buttons</value>
+  </data>
+  <data name="moveup.Text" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="movedown.Text" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="builderinvalidkey.Text" xml:space="preserve">
+    <value>Invalid field key.</value>
+  </data>
+  <data name="builderduplicatekey.Text" xml:space="preserve">
+    <value>Duplicate field key.</value>
+  </data>
+  <data name="builderinvalidlabel.Text" xml:space="preserve">
+    <value>Each field must have a label of at most 200 characters.</value>
+  </data>
+  <data name="builderinvalidtype.Text" xml:space="preserve">
+    <value>Invalid field type or column width.</value>
+  </data>
+  <data name="buildernochoices.Text" xml:space="preserve">
+    <value>Choice fields must have at least one choice.</value>
+  </data>
 </root>

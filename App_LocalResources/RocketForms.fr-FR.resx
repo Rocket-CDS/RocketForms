@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -191,5 +191,65 @@
   </data>
   <data name="delete90.Text" xml:space="preserve">
     <value>Les données datant de plus de 90 jours ont été supprimées.</value>
+  </data>
+  <data name="emaillanguage.Text" xml:space="preserve">
+    <value>Langue du courriel</value>
+  </data>
+  <data name="formbuilder.Text" xml:space="preserve">
+    <value>Créateur de formulaire</value>
+  </data>
+  <data name="buildersaved.Text" xml:space="preserve">
+    <value>Les champs du formulaire ont été enregistrés.</value>
+  </data>
+  <data name="builderhelp.Text" xml:space="preserve">
+    <value>Ajoutez des champs et disposez-les dans l'ordre d'affichage souhaité. Saisissez un choix par ligne.</value>
+  </data>
+  <data name="fieldlabel.Text" xml:space="preserve">
+    <value>Libellé</value>
+  </data>
+  <data name="fieldtype.Text" xml:space="preserve">
+    <value>Type de champ</value>
+  </data>
+  <data name="fieldwidth.Text" xml:space="preserve">
+    <value>Largeur</value>
+  </data>
+  <data name="fieldchoices.Text" xml:space="preserve">
+    <value>Choix (un par ligne, pour les listes déroulantes et les boutons radio)</value>
+  </data>
+  <data name="fieldtype_textbox.Text" xml:space="preserve">
+    <value>Champ texte</value>
+  </data>
+  <data name="fieldtype_textarea.Text" xml:space="preserve">
+    <value>Zone de texte</value>
+  </data>
+  <data name="fieldtype_checkbox.Text" xml:space="preserve">
+    <value>Case à cocher</value>
+  </data>
+  <data name="fieldtype_dropdown.Text" xml:space="preserve">
+    <value>Liste déroulante</value>
+  </data>
+  <data name="fieldtype_radiobutton.Text" xml:space="preserve">
+    <value>Boutons radio</value>
+  </data>
+  <data name="moveup.Text" xml:space="preserve">
+    <value>Déplacer vers le haut</value>
+  </data>
+  <data name="movedown.Text" xml:space="preserve">
+    <value>Déplacer vers le bas</value>
+  </data>
+  <data name="builderinvalidkey.Text" xml:space="preserve">
+    <value>Clé de champ non valide.</value>
+  </data>
+  <data name="builderduplicatekey.Text" xml:space="preserve">
+    <value>Clé de champ en double.</value>
+  </data>
+  <data name="builderinvalidlabel.Text" xml:space="preserve">
+    <value>Chaque champ doit avoir un libellé de 200 caractères maximum.</value>
+  </data>
+  <data name="builderinvalidtype.Text" xml:space="preserve">
+    <value>Type de champ ou largeur de colonne non valide.</value>
+  </data>
+  <data name="buildernochoices.Text" xml:space="preserve">
+    <value>Les champs à choix doivent comporter au moins un choix.</value>
   </data>
 </root>
