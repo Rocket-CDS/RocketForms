@@ -201,6 +201,24 @@
   <data name="buildersaved.Text" xml:space="preserve">
     <value>Les champs du formulaire ont été enregistrés.</value>
   </data>
+  <data name="builderexport.Text" xml:space="preserve">
+    <value>Exporter les champs</value>
+  </data>
+  <data name="builderimport.Text" xml:space="preserve">
+    <value>Importer des champs</value>
+  </data>
+  <data name="builderimported.Text" xml:space="preserve">
+    <value>Champs importés. Vérifiez-les puis cliquez sur Enregistrer pour conserver les modifications.</value>
+  </data>
+  <data name="builderimportinvalid.Text" xml:space="preserve">
+    <value>Choisissez un fichier XML de champs RocketForms valide contenant de 1 à 100 champs (2 Mo maximum).</value>
+  </data>
+  <data name="builderimportselect.Text" xml:space="preserve">
+    <value>Choisissez un fichier XML de moins de 2 Mo.</value>
+  </data>
+  <data name="builderimportreaderror.Text" xml:space="preserve">
+    <value>Impossible de lire le fichier sélectionné.</value>
+  </data>
   <data name="builderhelp.Text" xml:space="preserve">
     <value>Ajoutez des champs et disposez-les dans l'ordre d'affichage souhaité. Saisissez un choix par ligne.</value>
   </data>

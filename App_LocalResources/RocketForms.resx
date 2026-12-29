@@ -201,6 +201,24 @@
   <data name="buildersaved.Text" xml:space="preserve">
     <value>Form fields saved.</value>
   </data>
+  <data name="builderexport.Text" xml:space="preserve">
+    <value>Export fields</value>
+  </data>
+  <data name="builderimport.Text" xml:space="preserve">
+    <value>Import fields</value>
+  </data>
+  <data name="builderimported.Text" xml:space="preserve">
+    <value>Fields imported. Review them and click Save to keep the changes.</value>
+  </data>
+  <data name="builderimportinvalid.Text" xml:space="preserve">
+    <value>Choose a valid RocketForms fields XML file containing 1 to 100 fields (maximum 2 MB).</value>
+  </data>
+  <data name="builderimportselect.Text" xml:space="preserve">
+    <value>Choose an XML file smaller than 2 MB.</value>
+  </data>
+  <data name="builderimportreaderror.Text" xml:space="preserve">
+    <value>The selected file could not be read.</value>
+  </data>
   <data name="builderhelp.Text" xml:space="preserve">
     <value>Add fields and arrange them in display order. Choices are entered one per line.</value>
   </data>

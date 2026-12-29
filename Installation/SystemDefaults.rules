@@ -28,6 +28,14 @@
 		  <action>true</action>
 	  </command>
 	  <command>
+		  <cmd>rocketforms_exportbuilder</cmd>
+		  <action>true</action>
+	  </command>
+	  <command>
+		  <cmd>rocketforms_importbuilder</cmd>
+		  <action>true</action>
+	  </command>
+	  <command>
 		  <cmd>rocketforms_delete</cmd>
 		  <action>true</action>
 	  </command>

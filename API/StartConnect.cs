@@ -45,6 +45,12 @@ namespace RocketForms.API
                 case "rocketforms_savebuilder":
                     strOut = SaveBuilder();
                     break;
+                case "rocketforms_exportbuilder":
+                    strOut = ExportBuilder();
+                    break;
+                case "rocketforms_importbuilder":
+                    strOut = ImportBuilder();
+                    break;
                 case "rocketforms_delete":
                     strOut = DeleteForm();
                     break;

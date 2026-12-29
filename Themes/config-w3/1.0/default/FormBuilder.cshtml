@@ -25,8 +25,17 @@
 <div class="w3-container w3-padding">
     <div class="w3-bar w3-border-bottom w3-padding">
         <a href="@returnUrl" class="w3-button w3-black">@ButtonText(ButtonTypes.back)</a>
+        <button type="button" class="w3-button w3-light-grey simplisity_click" s-cmd="rocketforms_exportbuilder" s-list=".formbuilderfields" s-return="#builder-export-result" s-after="downloadBuilderFields" @SFields("systemkey", "rocketforms", "moduleid", moduleData.ModuleId.ToString(), "tabid", moduleData.TabId.ToString())>@ResourceKey("RocketForms.builderexport")</button>
+        <button type="button" class="w3-button w3-light-grey" id="builder-import">@ResourceKey("RocketForms.builderimport")</button>
+        <input type="file" id="builder-import-file" accept=".xml,application/xml,text/xml" class="builder-state-hidden" />
+        <button type="button" id="builder-import-submit" class="w3-button simplisity_click builder-state-hidden" s-cmd="rocketforms_importbuilder" s-post="#builder-import-data" s-list=".formbuilderfields" @SFields("systemkey", "rocketforms", "moduleid", moduleData.ModuleId.ToString(), "tabid", moduleData.TabId.ToString())>@ResourceKey("RocketForms.builderimport")</button>
+        <div id="builder-import-data" class="builder-state-hidden">
+            <textarea id="builder-import-xml" s-xpath="genxml/hidden/importxml"></textarea>
+        </div>
+        <div id="builder-export-result" class="builder-state-hidden"></div>
         <button type="button" id="builder-save" class="w3-button w3-theme-action w3-right simplisity_click @(Model.GetSetting("buildersaved") == "true" ? "builder-state-hidden" : "")" s-cmd="rocketforms_savebuilder" s-list=".formbuilderfields" @SFields("systemkey", "rocketforms", "moduleid", moduleData.ModuleId.ToString(), "tabid", moduleData.TabId.ToString())>@ButtonText(ButtonTypes.save)</button>
     </div>
+    <div id="builder-import-client-error" class="w3-panel w3-pale-red builder-state-hidden" role="alert"></div>
     <h2>@ResourceKey("RocketForms.formbuilder")</h2>
     @if (Model.GetSetting("buildererror") != "")
     {
@@ -35,6 +44,11 @@
     <div id="builder-saved" class="w3-panel w3-container w3-leftbar w3-border-green w3-pale-green w3-padding-16 @(Model.GetSetting("buildersaved") == "true" ? "" : "builder-state-hidden")" role="status">
         <p>@ResourceKey("RocketForms.buildersaved")</p>
     </div>
+    <div id="builder-imported" class="w3-panel w3-container w3-leftbar w3-border-blue w3-pale-blue w3-padding-16 @(Model.GetSetting("builderimported") == "true" ? "" : "builder-state-hidden")" role="status">
+        <p>@ResourceKey("RocketForms.builderimported")</p>
+    </div>
+    <p id="builder-import-select-message" class="builder-state-hidden">@ResourceKey("RocketForms.builderimportselect")</p>
+    <p id="builder-import-read-message" class="builder-state-hidden">@ResourceKey("RocketForms.builderimportreaderror")</p>
     <p>@ResourceKey("RocketForms.builderhelp")</p>
     <div id="formbuilderfields">
         @foreach (var field in fields)
@@ -140,8 +154,24 @@
         var next = @index;
         function markBuilderDirty() {
             $('#builder-saved').addClass('builder-state-hidden');
+            $('#builder-imported').addClass('builder-state-hidden');
             $('#builder-save').removeClass('builder-state-hidden');
         }
+        window.downloadBuilderFields = function () {
+            var base64 = $('#builder-export-result').text().trim();
+            if (!base64) return;
+            var binary = window.atob(base64);
+            var bytes = new Uint8Array(binary.length);
+            for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            var url = window.URL.createObjectURL(new Blob([bytes], { type: 'application/xml;charset=utf-8' }));
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = 'rocketforms-fields.xml';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.setTimeout(function () { window.URL.revokeObjectURL(url); }, 1000);
+        };
         $(document).off('.rocketformsbuilder');
         $(document).on('input.rocketformsbuilder change.rocketformsbuilder', '#formbuilderfields :input', markBuilderDirty);
         $(document).on('click.rocketformsbuilder', '#builder-add', function () {
@@ -172,6 +202,30 @@
         $(document).on('change.rocketformsbuilder', '#formbuilderfields .builder-controltype', function () {
             var type = $(this).val();
             $(this).closest('.formbuilderfields').find('.builder-choices').prop('hidden', type !== 'dropdown' && type !== 'radiobutton');
+        });
+        $(document).on('click.rocketformsbuilder', '#builder-import', function () {
+            $('#builder-import-file').val('').trigger('click');
+        });
+        $(document).on('change.rocketformsbuilder', '#builder-import-file', function () {
+            var file = this.files && this.files[0];
+            if (!file) return;
+            $('#builder-import-client-error').addClass('builder-state-hidden').empty();
+            if (!/\.xml$/i.test(file.name) || file.size > 2 * 1024 * 1024) {
+                $('#builder-import-client-error').text($('#builder-import-select-message').text()).removeClass('builder-state-hidden');
+                return;
+            }
+            var reader = new FileReader();
+            reader.onload = function () {
+                var bytes = new Uint8Array(reader.result);
+                var binary = '';
+                for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+                $('#builder-import-xml').val(window.btoa(binary));
+                $('#builder-import-submit').trigger('click');
+            };
+            reader.onerror = function () {
+                $('#builder-import-client-error').text($('#builder-import-read-message').text()).removeClass('builder-state-hidden');
+            };
+            reader.readAsArrayBuffer(file);
         });
         $('.simplisity_loader').hide();
     });
