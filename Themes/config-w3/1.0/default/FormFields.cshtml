@@ -20,36 +20,36 @@
     <div class="w3-col w3-padding-small rocketforms-field" style="width:@(percent)%">
         @if (field.ControlType == "checkbox")
         {
-            <input id="@id" type="checkbox" class="w3-check" s-xpath="@xpath" /> <label for="@id">@field.Name</label>
+            <input id="@id" name="@id" type="checkbox" class="w3-check" s-xpath="@xpath" required="@field.Required" /> <label for="@id">@field.Name@if (field.Required) { <span aria-hidden="true"> *</span> }</label>
         }
         else if (field.ControlType == "radiobutton")
         {
-            <fieldset><legend>@field.Name</legend>
+            <fieldset><legend>@field.Name@if (field.Required) { <span aria-hidden="true"> *</span> }</legend>
                 @{ var choiceIndex = 0; }
                 @foreach (var choice in field.Choices)
                 {
                     var choiceId = id + "_" + choiceIndex++;
-                    <div><input id="@choiceId" name="@(id)radio" type="radio" class="w3-radio" s-xpath="@xpath" value="@choice" /> <label for="@choiceId">@choice</label></div>
+                    <div><input id="@choiceId" name="@(id)radio" type="radio" class="w3-radio" s-xpath="@xpath" value="@choice" required="@field.Required" /> <label for="@choiceId">@choice</label></div>
                 }
             </fieldset>
         }
         else
         {
-            <label for="@id">@field.Name</label>
+            <label for="@id">@field.Name@if (field.Required) { <span aria-hidden="true"> *</span> }</label>
             if (field.ControlType == "textarea")
             {
-                <textarea id="@id" class="w3-input w3-border" s-xpath="@xpath"></textarea>
+                <textarea id="@id" name="@id" class="w3-input w3-border" s-xpath="@xpath" required="@field.Required"></textarea>
             }
             else if (field.ControlType == "dropdown")
             {
-                <select id="@id" class="w3-select w3-border" s-xpath="@xpath">
+                <select id="@id" name="@id" class="w3-select w3-border" s-xpath="@xpath" required="@field.Required">
                     <option value=""></option>
                     @foreach (var choice in field.Choices) { <option value="@choice">@choice</option> }
                 </select>
             }
             else if (field.ControlType == "textbox")
             {
-                <input id="@id" type="text" class="w3-input w3-border" s-xpath="@xpath" />
+                <input id="@id" name="@id" type="text" class="w3-input w3-border" s-xpath="@xpath" required="@field.Required" />
             }
         }
     </div>

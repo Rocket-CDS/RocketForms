@@ -18,22 +18,23 @@
     .builder-label { flex: 2 1 240px; min-width: 160px; }
     .builder-type { flex: 1 1 160px; min-width: 140px; }
     .builder-width { flex: 0 0 140px; }
+    .builder-required { flex: 0 0 auto; padding-bottom: 8px; white-space: nowrap; }
     .builder-actions { display: flex; flex: 0 0 auto; gap: 4px; white-space: nowrap; }
+    .builder-state-hidden { display: none !important; }
 </style>
 <div class="w3-container w3-padding">
     <div class="w3-bar w3-border-bottom w3-padding">
         <a href="@returnUrl" class="w3-button w3-black">@ButtonText(ButtonTypes.back)</a>
-        <button type="button" class="w3-button w3-theme-action w3-right simplisity_click" s-cmd="rocketforms_savebuilder" s-list=".formbuilderfields" @SFields("systemkey", "rocketforms", "moduleid", moduleData.ModuleId.ToString(), "tabid", moduleData.TabId.ToString())>@ButtonText(ButtonTypes.save)</button>
+        <button type="button" id="builder-save" class="w3-button w3-theme-action w3-right simplisity_click @(Model.GetSetting("buildersaved") == "true" ? "builder-state-hidden" : "")" s-cmd="rocketforms_savebuilder" s-list=".formbuilderfields" @SFields("systemkey", "rocketforms", "moduleid", moduleData.ModuleId.ToString(), "tabid", moduleData.TabId.ToString())>@ButtonText(ButtonTypes.save)</button>
     </div>
     <h2>@ResourceKey("RocketForms.formbuilder")</h2>
     @if (Model.GetSetting("buildererror") != "")
     {
         <div class="w3-panel w3-pale-red" role="alert">@ResourceKey(Model.GetSetting("buildererror"))</div>
     }
-    @if (Model.GetSetting("buildersaved") == "true")
-    {
-        <div class="w3-panel w3-pale-green" role="status">@ResourceKey("RocketForms.buildersaved")</div>
-    }
+    <div id="builder-saved" class="w3-panel w3-container w3-leftbar w3-border-green w3-pale-green w3-padding-16 @(Model.GetSetting("buildersaved") == "true" ? "" : "builder-state-hidden")" role="status">
+        <p>@ResourceKey("RocketForms.buildersaved")</p>
+    </div>
     <p>@ResourceKey("RocketForms.builderhelp")</p>
     <div id="formbuilderfields">
         @foreach (var field in fields)
@@ -66,6 +67,10 @@
                                     else { <option value="@width">@width</option> }
                                 }
                             </select>
+                        </div>
+                        <div class="builder-required">
+                            <input type="checkbox" class="w3-check" id="builderrequired@(index)" s-xpath="genxml/checkbox/required" checked="@field.Required" />
+                            <label for="builderrequired@(index)">@ResourceKey("RocketForms.fieldrequired")</label>
                         </div>
                         <div class="builder-actions">
                             <button type="button" class="w3-button w3-light-grey builder-up" aria-label="@ResourceKey("RocketForms.moveup")">&#8593;</button>
@@ -112,6 +117,10 @@
                         }
                     </select>
                 </div>
+                <div class="builder-required">
+                    <input type="checkbox" class="w3-check" id="builderrequired__INDEX__" s-xpath="genxml/checkbox/required" />
+                    <label for="builderrequired__INDEX__">@ResourceKey("RocketForms.fieldrequired")</label>
+                </div>
                 <div class="builder-actions">
                     <button type="button" class="w3-button w3-light-grey builder-up" aria-label="@ResourceKey("RocketForms.moveup")">&#8593;</button>
                     <button type="button" class="w3-button w3-light-grey builder-down" aria-label="@ResourceKey("RocketForms.movedown")">&#8595;</button>
@@ -129,14 +138,38 @@
     $(document).ready(function () {
         $(document).simplisityStartUp('/Desktopmodules/dnnrocket/api/rocket/action', { systemkey: 'rocketforms', debug: false });
         var next = @index;
-        $('#builder-add').on('click', function () {
+        function markBuilderDirty() {
+            $('#builder-saved').addClass('builder-state-hidden');
+            $('#builder-save').removeClass('builder-state-hidden');
+        }
+        $(document).off('.rocketformsbuilder');
+        $(document).on('input.rocketformsbuilder change.rocketformsbuilder', '#formbuilderfields :input', markBuilderDirty);
+        $(document).on('click.rocketformsbuilder', '#builder-add', function () {
+            markBuilderDirty();
             next++;
             $('#formbuilderfields').append($('#builder-new-row').html().replace(/__INDEX__/g, next));
         });
-        $('#formbuilderfields').on('click', '.builder-remove', function () { $(this).closest('.formbuilderfields').remove(); });
-        $('#formbuilderfields').on('click', '.builder-up', function () { var row = $(this).closest('.formbuilderfields'); row.prev('.formbuilderfields').before(row); });
-        $('#formbuilderfields').on('click', '.builder-down', function () { var row = $(this).closest('.formbuilderfields'); row.next('.formbuilderfields').after(row); });
-        $('#formbuilderfields').on('change', '.builder-controltype', function () {
+        $(document).on('click.rocketformsbuilder', '#formbuilderfields .builder-remove', function () {
+            markBuilderDirty();
+            $(this).closest('.formbuilderfields').remove();
+        });
+        $(document).on('click.rocketformsbuilder', '#formbuilderfields .builder-up', function () {
+            var row = $(this).closest('.formbuilderfields');
+            var previous = row.prev('.formbuilderfields');
+            if (previous.length) {
+                markBuilderDirty();
+                previous.before(row);
+            }
+        });
+        $(document).on('click.rocketformsbuilder', '#formbuilderfields .builder-down', function () {
+            var row = $(this).closest('.formbuilderfields');
+            var nextRow = row.next('.formbuilderfields');
+            if (nextRow.length) {
+                markBuilderDirty();
+                nextRow.after(row);
+            }
+        });
+        $(document).on('change.rocketformsbuilder', '#formbuilderfields .builder-controltype', function () {
             var type = $(this).val();
             $(this).closest('.formbuilderfields').find('.builder-choices').prop('hidden', type !== 'dropdown' && type !== 'radiobutton');
         });

@@ -213,6 +213,9 @@
   <data name="fieldwidth.Text" xml:space="preserve">
     <value>Width</value>
   </data>
+  <data name="fieldrequired.Text" xml:space="preserve">
+    <value>Required</value>
+  </data>
   <data name="fieldchoices.Text" xml:space="preserve">
     <value>Choices (one per line, for dropdowns and radio buttons)</value>
   </data>

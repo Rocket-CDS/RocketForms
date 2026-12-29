@@ -59,7 +59,24 @@
                 digits: true
             },
         });
-        if (!form.valid()) {
+        var button = $('#sendemail@(moduleData.ModuleId)');
+        var posted = $(button.attr('s-post'));
+        var builderFields = posted.filter('.rocketforms-fields').add(posted.find('.rocketforms-fields'));
+        if (builderFields.length) {
+            var controls = posted.find(':input[name]');
+            controls.removeClass('w3-pale-red w3-border-red');
+            builderFields.find('.rocketforms-field').removeClass('w3-pale-red w3-border-red');
+            if (!controls.valid()) {
+                $.each(form.validate().errorList, function (_, error) {
+                    var control = $(error.element);
+                    control.addClass('w3-pale-red w3-border-red');
+                    if (control.is(':checkbox, :radio')) {
+                        control.closest('.rocketforms-field').addClass('w3-pale-red w3-border-red');
+                    }
+                });
+                button.attr('s-stop', 'stop');
+            }
+        } else if (!form.valid()) {
             $('.a-dovalidate').attr('s-stop', 'stop')
         }
     }

@@ -19,10 +19,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Docs\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Reference Include="RocketRazorEngine">
       <HintPath>..\..\DNNrocket\RocketEndInstall\_external\RocketRazorEngine.dll</HintPath>
     </Reference>

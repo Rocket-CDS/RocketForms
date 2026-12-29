@@ -24,6 +24,7 @@ namespace RocketForms.Components
         public string ControlType { get { return Record.GetXmlProperty("genxml/select/controltype"); } }
         public int Width { get { return Record.GetXmlPropertyInt("genxml/select/width"); } }
         public string Options { get { return Record.GetXmlProperty("genxml/textbox/options"); } }
+        public bool Required { get { return Record.GetXmlPropertyBool("genxml/checkbox/required"); } }
         public IEnumerable<string> Choices { get { return Options.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim()).Where(x => x.Length > 0); } }
 
         public static List<FormField> GetFields(ModuleFormsLimpet module)
@@ -69,6 +70,7 @@ namespace RocketForms.Components
                 record.SetXmlProperty("genxml/select/controltype", type);
                 record.SetXmlProperty("genxml/select/width", width.ToString());
                 record.SetXmlProperty("genxml/textbox/options", options);
+                record.SetXmlProperty("genxml/checkbox/required", item.GetXmlPropertyBool("genxml/checkbox/required").ToString());
                 var field = new FormField(record);
                 if ((type == "dropdown" || type == "radiobutton") && !field.Choices.Any()) return "RocketForms.buildernochoices";
                 fields.Add(record);
