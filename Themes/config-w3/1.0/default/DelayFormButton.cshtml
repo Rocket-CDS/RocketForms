@@ -66,6 +66,19 @@
             var controls = posted.find(':input[name]');
             controls.removeClass('w3-pale-red w3-border-red');
             builderFields.find('.rocketforms-field').removeClass('w3-pale-red w3-border-red');
+            controls.off('.rocketformsvalidation').on('input.rocketformsvalidation change.rocketformsvalidation', function () {
+                var control = $(this);
+                if (control.valid()) {
+                    var validControls = control;
+                    if (control.is(':radio')) {
+                        validControls = controls.filter(function () { return this.name === control.attr('name'); });
+                    }
+                    validControls.removeClass('w3-pale-red w3-border-red');
+                    if (control.is(':checkbox, :radio')) {
+                        control.closest('.rocketforms-field').removeClass('w3-pale-red w3-border-red');
+                    }
+                }
+            });
             if (!controls.valid()) {
                 $.each(form.validate().errorList, function (_, error) {
                     var control = $(error.element);
